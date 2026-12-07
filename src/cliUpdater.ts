@@ -38,9 +38,10 @@ export function setUpdateAppliedCallback(cb: () => void): void {
 // commands and JSON output formats (template list/update --json, diagnose
 // --json, the gallery install URLs) and on the no-admin LaTeX install
 // (`setup --tex`, `diagnose` reporting the distribution and install method)
-// finalised in this release; against an older CLI some features fail in
-// confusing ways, so we warn the user up front.
-export const MIN_CLI_VERSION = '0.8.0';
+// finalised in this release, and on the institution logo catalogue
+// (`logo list/add --json`, the logo fields of the profile); against an older
+// CLI some features fail in confusing ways, so we warn the user up front.
+export const MIN_CLI_VERSION = '0.9.0';
 
 /** Parses "latex-forge X.Y.Z …" → "X.Y.Z", or null when the format is unexpected. */
 export function parseVersionString(output: string): string | null {

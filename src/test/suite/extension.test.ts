@@ -49,6 +49,7 @@ suite('LaTeX Forge extension', () => {
             'latex-forge.removeTemplate',
             'latex-forge.refreshTemplates',
             'latex-forge.editProfile',
+            'latex-forge.addLogo',
             'latex-forge.configureDefaults',
             'latex-forge.checkForUpdate',
             'latex-forge.updateTemplates',

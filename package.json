@@ -91,6 +91,11 @@
         "icon": "$(account)"
       },
       {
+        "command": "latex-forge.addLogo",
+        "title": "LaTeX Forge: Add Institution Logo to Project",
+        "icon": "$(mortar-board)"
+      },
+      {
         "command": "latex-forge.configureDefaults",
         "title": "LaTeX Forge: Configure Defaults"
       },
