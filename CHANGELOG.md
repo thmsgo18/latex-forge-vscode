@@ -4,6 +4,25 @@ All notable changes to the "LaTeX Forge" extension will be documented in this fi
 
 ## [Unreleased]
 
+### Added
+
+- **Institution logos in Edit Profile**: the University and Faculty / UFR
+  fields suggest the institutions and components of the logo catalogue
+  (acronyms and former names included) and show their official logos; every
+  new project gets them on its title page. A link asks for a missing
+  institution to be added.
+- **Your own logos** in Edit Profile: add logo files, choose their folder and
+  the main one (`\companylogo`); they are copied into every new project.
+- **LaTeX Forge: Add Institution Logo to Project**, also in the Project view:
+  puts a university or UFR logo into the open project and points its title
+  page at it.
+
+### Changed
+
+- Requires LaTeX Forge CLI 0.9.0 or newer (the `logo` commands).
+- Saving the profile keeps fields this version doesn't know about.
+
+
 ## [1.3.2] - 2026-10-12
 
 ### Changed
