@@ -48,6 +48,14 @@ const ITEM_PROFILE = new QuickActionItem(
     'Edit your personal profile - auto-filled when creating a new project'
 );
 
+const ITEM_LOGO = new QuickActionItem(
+    'Add Institution Logo',
+    'mortar-board',
+    new vscode.ThemeColor('charts.blue'),
+    'latex-forge.addLogo',
+    'Put a university or UFR logo into this project, from the logo catalogue'
+);
+
 const ITEM_RENAME = new QuickActionItem(
     'Rename Project',
     'edit',
@@ -106,7 +114,7 @@ export class ProjectTreeProvider implements vscode.TreeDataProvider<QuickActionI
             ? [ITEM_SETUP, ITEM_CREATE, ITEM_GALLERY, ITEM_PROFILE]
             : [ITEM_CREATE, ITEM_GALLERY, ITEM_PROFILE];
         if (isInLatexProject()) {
-            items.push(ITEM_RENAME);
+            items.push(ITEM_LOGO, ITEM_RENAME);
         }
         return items;
     }

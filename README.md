@@ -69,6 +69,12 @@ When the open workspace is a LaTeX Forge project, the **Project** view surfaces 
 
 A form inside VS Code to edit your LaTeX Forge profile (name, email, university, supervisor…) stored in `~/.latex-forge/profile.toml`. Every project you create afterwards is pre-filled with these values, the same file the CLI's `latex-forge profile` uses.
 
+**Logos**: start typing your university and pick it from the suggestions (acronyms and former names work too), then your UFR or faculty. The form shows their official logos from the [logo catalogue](https://github.com/thmsgo18/latex-forge-gallery/tree/main/logos), and every new project gets them on its title page. The *Logos* section manages your own logos (company, lab…): add files, pick the folder, choose the main one. Your institution is missing? A link asks for it to be added.
+
+### Add Institution Logo
+
+**LaTeX Forge: Add Institution Logo to Project** (also in the Project view) puts a university or UFR logo into the open project and points its title page at it, through `latex-forge logo add`.
+
 ### Configure Defaults
 
 Reads and writes `default_template` and `default_output_dir` in `~/.latex-forge.toml` through a simple menu (no manual TOML editing).
@@ -103,7 +109,8 @@ The extension checks once per session whether a newer CLI version is on PyPI and
 | `LaTeX Forge: Remove Template` | Remove an installed template |
 | `LaTeX Forge: List Templates` | List templates in the output channel |
 | `LaTeX Forge: Rename Project` / `Rename Current Project` | Rename folder + main file consistently |
-| `LaTeX Forge: Edit Profile` | Auto-fill profile (name, email, university…) |
+| `LaTeX Forge: Edit Profile` | Auto-fill profile (name, email, university, logos…) |
+| `LaTeX Forge: Add Institution Logo to Project` | University / UFR logo from the catalogue, on the title page |
 | `LaTeX Forge: Configure Defaults` | Default template & output directory |
 | `LaTeX Forge: Install Everything (CLI + LaTeX)` | One-click setup of the CLI, LaTeX and the recommended extensions |
 | `LaTeX Forge: Setup Environment` | Setup options: check only, choose the distribution, GitHub CLI, repair |
