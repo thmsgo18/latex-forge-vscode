@@ -2,6 +2,21 @@
 
 All notable changes to the "LaTeX Forge" extension will be documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- **Logo gallery** (**LaTeX Forge: Browse Logo Gallery**, also in the LaTeX
+  Forge view and in Edit Profile): every institution of the logo catalogue
+  with its logos and its UFR, faculties and IUT. Search by name, acronym,
+  former name or city, then use one in your profile or add it to the open
+  project.
+
+### Changed
+
+- Edit Profile links to the logo gallery, and shows at once a university or
+  faculty chosen there, so saving the form keeps it.
+
 ## [1.4.0] - 2026-12-08
 
 ### Added

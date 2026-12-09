@@ -128,6 +128,11 @@ function loadProfileSafe(): Record<string, string> {
     }
 }
 
+/** The saved profile, or an empty one if it can't be read. */
+export function readProfile(): Record<string, string> {
+    return loadProfileSafe();
+}
+
 function clearProfile(): void {
     try {
         fs.unlinkSync(PROFILE_PATH);
@@ -176,6 +181,15 @@ function buildLogosSection(): string {
                 a lab, an association...).
             </p>
             ${hidden}
+            <div class="field">
+                <label>Institution logos</label>
+                <div>
+                    <div class="inline">
+                        <button type="button" id="btn-browse-logos" class="btn-secondary">Browse logo gallery…</button>
+                    </div>
+                    <span class="hint">Every university, faculty and IUT of the catalogue, with their logos.</span>
+                </div>
+            </div>
             <div class="field">
                 <label for="custom_logos_dir">Your logos folder</label>
                 <div class="inline">
@@ -556,8 +570,9 @@ export function renderProfileHtml(nonce: string): string {
                 idField.value = '';
                 showLogos('university-logos', []);
                 setHint('university-hint', input.value.trim()
-                    ? ['Not in the logo catalogue yet. ', { link: 'Ask for it to be added', action: 'requestLogo' }]
-                    : []);
+                    ? ['Not in the logo catalogue yet. ', { link: 'Browse the logo gallery', action: 'browseLogos' },
+                       ' or ', { link: 'ask for it to be added', action: 'requestLogo' }, '.']
+                    : ['Type to search, or ', { link: 'browse the logo gallery', action: 'browseLogos' }, '.']);
             }
             fillOptions('faculty-options', (inst ? inst.components : []).map((c) => [c.name, c.type.toUpperCase()]));
             resolveFaculty(false);
@@ -647,6 +662,16 @@ export function renderProfileHtml(nonce: string): string {
             } else if (msg.type === 'folderPicked') {
                 $('custom_logos_dir').value = msg.path;
                 refreshCustom();
+            } else if (msg.type === 'institutionChosen') {
+                // Chosen (and already saved) in the logo gallery: show it here
+                // too, so saving this form later keeps it.
+                for (const key of ['university', 'university_id', 'faculty', 'faculty_id']) {
+                    $(key).value = msg.values[key] ?? '';
+                }
+                dirty.university = false;
+                dirty.faculty = false;
+                resolveUniversity(false);
+                setStatus('✓ Chosen in the logo gallery', 'success');
             } else if (msg.type === 'saved') {
                 setStatus('✓ Profile saved', 'success');
             } else if (msg.type === 'cleared') {
@@ -677,6 +702,7 @@ export function renderProfileHtml(nonce: string): string {
             vscode.postMessage({ type: 'addLogos', dir: $('custom_logos_dir').value }));
         $('btn-open-folder').addEventListener('click', () =>
             vscode.postMessage({ type: 'openFolder', dir: $('custom_logos_dir').value }));
+        $('btn-browse-logos').addEventListener('click', () => vscode.postMessage({ type: 'browseLogos' }));
 
         form.addEventListener('submit', (e) => {
             e.preventDefault();
@@ -709,6 +735,22 @@ interface WebviewMessage {
     values?: Record<string, string>;
     dir?: string;
     name?: string;
+}
+
+/**
+ * After the logo gallery saved a university or faculty in the profile, shows
+ * it in the Edit Profile form if it is open, so saving the form keeps it.
+ */
+export function showInstitutionInProfile(): void {
+    if (!panel) {
+        return;
+    }
+    const saved = loadProfileSafe();
+    const values: Record<string, string> = {};
+    for (const key of ['university', 'university_id', 'faculty', 'faculty_id']) {
+        values[key] = saved[key] ?? '';
+    }
+    void panel.webview.postMessage({ type: 'institutionChosen', values });
 }
 
 export function editProfileCommand(): void {
@@ -812,6 +854,9 @@ export function editProfileCommand(): void {
                 }
                 case 'requestLogo':
                     await vscode.env.openExternal(vscode.Uri.parse(LOGO_REQUEST_URL));
+                    break;
+                case 'browseLogos':
+                    await vscode.commands.executeCommand('latex-forge.browseLogos');
                     break;
             }
         } catch (err) {

@@ -2,6 +2,7 @@ import * as assert from 'assert';
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
+import { renderLogoGalleryHtml } from '../../commands/browseLogos';
 import { renderProfileHtml } from '../../commands/editProfile';
 import {
     CatalogueInstitution,
@@ -83,6 +84,18 @@ suite('Logo catalogue helpers', () => {
         for (const id of ['university_id', 'faculty_id', 'custom_logos_dir', 'company_logo', 'university-options']) {
             assert.ok(html.includes(`id="${id}"`), `${id} should be in the form`);
         }
+        assert.ok(html.includes("img-src https: data:"));
+        assert.ok(!html.includes("'unsafe-inline'"));
+        assert.ok(html.includes('id="btn-browse-logos"'), 'the Logos section links to the logo gallery');
+    });
+
+    test('the logo gallery page only runs its own script and shows https logos', () => {
+        const html = renderLogoGalleryHtml('NONCE');
+        for (const id of ['type-filter', 'search', 'grid', 'banner', 'refresh', 'request']) {
+            assert.ok(html.includes(`id="${id}"`), `${id} should be in the page`);
+        }
+        assert.ok(html.includes("script-src 'nonce-NONCE'"));
+        assert.ok(html.includes('<script nonce="NONCE">'));
         assert.ok(html.includes("img-src https: data:"));
         assert.ok(!html.includes("'unsafe-inline'"));
     });

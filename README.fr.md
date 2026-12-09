@@ -71,6 +71,10 @@ Un formulaire dans VS Code pour éditer votre profil LaTeX Forge (nom, email, un
 
 **Logos** : commencez à taper votre université et choisissez-la dans les suggestions (sigles et anciens noms compris), puis votre UFR ou faculté. Le formulaire affiche leurs logos officiels, issus du [catalogue de logos](https://github.com/thmsgo18/latex-forge-gallery/tree/main/logos), et chaque nouveau projet les reçoit sur sa page de titre. La section *Logos* gère vos propres logos (entreprise, labo…) : ajouter des fichiers, choisir le dossier, désigner le principal. Votre établissement manque ? Un lien permet de le demander.
 
+### Galerie de logos
+
+**LaTeX Forge: Browse Logo Gallery** (aussi dans la vue LaTeX Forge et dans *Edit Profile*) affiche chaque établissement du [catalogue de logos](https://github.com/thmsgo18/latex-forge-gallery/tree/main/logos) avec ses logos et ses UFR, facultés et IUT. Cherchez par nom, sigle, ancien nom ou ville, puis **Use in my profile** (chaque nouveau projet reçoit les logos) ou **Add to project** (le projet ouvert, tout de suite).
+
 ### Add Institution Logo
 
 **LaTeX Forge: Add Institution Logo to Project** (aussi dans la vue Project) ajoute le logo d'une université ou d'une UFR au projet ouvert et le place sur sa page de titre, via `latex-forge logo add`.
@@ -107,6 +111,7 @@ L'extension vérifie une fois par session si une nouvelle version de la CLI est 
 | `LaTeX Forge: List Templates` | Lister les templates dans le canal de sortie |
 | `LaTeX Forge: Rename Project` / `Rename Current Project` | Renommer le dossier + le fichier principal de façon cohérente |
 | `LaTeX Forge: Edit Profile` | Profil de pré-remplissage (nom, email, université, logos…) |
+| `LaTeX Forge: Browse Logo Gallery` | Les logos de chaque établissement, pour choisir le vôtre ou en ajouter un au projet |
 | `LaTeX Forge: Add Institution Logo to Project` | Logo d'université / d'UFR issu du catalogue, sur la page de titre |
 | `LaTeX Forge: Configure Defaults` | Template et dossier de sortie par défaut |
 | `LaTeX Forge: Install Everything (CLI + LaTeX)` | Installation en un clic de la CLI, de LaTeX et des extensions recommandées |

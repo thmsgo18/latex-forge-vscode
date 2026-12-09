@@ -71,6 +71,10 @@ A form inside VS Code to edit your LaTeX Forge profile (name, email, university,
 
 **Logos**: start typing your university and pick it from the suggestions (acronyms and former names work too), then your UFR or faculty. The form shows their official logos from the [logo catalogue](https://github.com/thmsgo18/latex-forge-gallery/tree/main/logos), and every new project gets them on its title page. The *Logos* section manages your own logos (company, lab…): add files, pick the folder, choose the main one. Your institution is missing? A link asks for it to be added.
 
+### Logo Gallery
+
+**LaTeX Forge: Browse Logo Gallery** (also in the LaTeX Forge view and in *Edit Profile*) shows every institution of the [logo catalogue](https://github.com/thmsgo18/latex-forge-gallery/tree/main/logos) with its logos and its UFR, faculties and IUT. Search by name, acronym, former name or city, then **Use in my profile** (every new project gets the logos) or **Add to project** (the open project, right away).
+
 ### Add Institution Logo
 
 **LaTeX Forge: Add Institution Logo to Project** (also in the Project view) puts a university or UFR logo into the open project and points its title page at it, through `latex-forge logo add`.
@@ -110,6 +114,7 @@ The extension checks once per session whether a newer CLI version is on PyPI and
 | `LaTeX Forge: List Templates` | List templates in the output channel |
 | `LaTeX Forge: Rename Project` / `Rename Current Project` | Rename folder + main file consistently |
 | `LaTeX Forge: Edit Profile` | Auto-fill profile (name, email, university, logos…) |
+| `LaTeX Forge: Browse Logo Gallery` | Every institution's logos, to pick yours or add one to the project |
 | `LaTeX Forge: Add Institution Logo to Project` | University / UFR logo from the catalogue, on the title page |
 | `LaTeX Forge: Configure Defaults` | Default template & output directory |
 | `LaTeX Forge: Install Everything (CLI + LaTeX)` | One-click setup of the CLI, LaTeX and the recommended extensions |
