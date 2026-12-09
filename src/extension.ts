@@ -3,6 +3,7 @@ import * as vscode from 'vscode';
 import { browseGalleryCommand } from './commands/browseGallery';
 import { diagnoseCommand } from './commands/diagnose';
 import { addLogoCommand } from './commands/addLogo';
+import { browseLogosCommand } from './commands/browseLogos';
 import { editProfileCommand } from './commands/editProfile';
 import { configureDefaultsCommand } from './commands/configureDefaults';
 import { createProjectCommand } from './commands/createProject';
@@ -105,6 +106,9 @@ export function activate(context: vscode.ExtensionContext): void {
         ),
         vscode.commands.registerCommand('latex-forge.addLogo', () =>
             addLogoCommand(outputChannel)
+        ),
+        vscode.commands.registerCommand('latex-forge.browseLogos', () =>
+            browseLogosCommand(outputChannel)
         ),
         vscode.commands.registerCommand('latex-forge.updateTemplates', () =>
             updateTemplatesCommand(outputChannel, refreshTemplates)

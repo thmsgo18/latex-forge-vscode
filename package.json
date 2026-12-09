@@ -96,6 +96,11 @@
         "icon": "$(mortar-board)"
       },
       {
+        "command": "latex-forge.browseLogos",
+        "title": "LaTeX Forge: Browse Logo Gallery",
+        "icon": "$(file-media)"
+      },
+      {
         "command": "latex-forge.configureDefaults",
         "title": "LaTeX Forge: Configure Defaults"
       },

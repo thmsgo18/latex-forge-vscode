@@ -40,6 +40,14 @@ const ITEM_GALLERY = new QuickActionItem(
     'Browse and install templates from the online gallery'
 );
 
+const ITEM_LOGO_GALLERY = new QuickActionItem(
+    'Browse Logo Gallery',
+    'file-media',
+    new vscode.ThemeColor('charts.blue'),
+    'latex-forge.browseLogos',
+    'Browse the logos of universities, faculties and IUT, and choose yours'
+);
+
 const ITEM_PROFILE = new QuickActionItem(
     'Edit Profile',
     'account',
@@ -111,8 +119,8 @@ export class ProjectTreeProvider implements vscode.TreeDataProvider<QuickActionI
 
     getChildren(): QuickActionItem[] {
         const items = this.setupNeeded
-            ? [ITEM_SETUP, ITEM_CREATE, ITEM_GALLERY, ITEM_PROFILE]
-            : [ITEM_CREATE, ITEM_GALLERY, ITEM_PROFILE];
+            ? [ITEM_SETUP, ITEM_CREATE, ITEM_GALLERY, ITEM_LOGO_GALLERY, ITEM_PROFILE]
+            : [ITEM_CREATE, ITEM_GALLERY, ITEM_LOGO_GALLERY, ITEM_PROFILE];
         if (isInLatexProject()) {
             items.push(ITEM_LOGO, ITEM_RENAME);
         }

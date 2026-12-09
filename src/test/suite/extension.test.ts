@@ -50,6 +50,7 @@ suite('LaTeX Forge extension', () => {
             'latex-forge.refreshTemplates',
             'latex-forge.editProfile',
             'latex-forge.addLogo',
+            'latex-forge.browseLogos',
             'latex-forge.configureDefaults',
             'latex-forge.checkForUpdate',
             'latex-forge.updateTemplates',
