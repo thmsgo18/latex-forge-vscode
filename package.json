@@ -257,12 +257,12 @@
     "@types/mocha": "^10.0.6",
     "@types/node": "^20.11.0",
     "@types/vscode": "^1.85.0",
-    "@typescript-eslint/eslint-plugin": "^8.71.0",
-    "@typescript-eslint/parser": "^8.71.0",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
     "@vscode/test-electron": "^3.1.0",
     "esbuild": "^0.28.1",
     "eslint": "^8.56.0",
-    "glob": "^13.0.6",
+    "glob": "^14.0.9",
     "mocha": "^10.2.0",
     "typescript": "^6.0.3"
   },
@@ -270,6 +270,6 @@
     "@iarna/toml": "^2.2.5"
   },
   "overrides": {
-    "serialize-javascript": "^7.0.5"
+    "serialize-javascript": "^7.1.3"
   }
 }
