@@ -2,7 +2,7 @@
 
 All notable changes to the "LaTeX Forge" extension will be documented in this file.
 
-## [Unreleased]
+## [1.5.1] - 2026-12-10
 
 ### Fixed
 

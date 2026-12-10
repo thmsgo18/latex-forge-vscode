@@ -2,7 +2,7 @@
   "name": "latex-forge-vscode",
   "displayName": "LaTeX Forge",
   "description": "Create and manage LaTeX Forge projects without leaving the editor",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "publisher": "thmsgo18",
   "icon": "media/icon.png",
   "galleryBanner": {
