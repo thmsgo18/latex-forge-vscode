@@ -2,6 +2,16 @@
 
 All notable changes to the "LaTeX Forge" extension will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- The logo gallery and Edit Profile now show the institutions added to the
+  logo catalogue since the CLI last downloaded it. The CLI keeps the
+  catalogue for 24 hours, so they could miss new institutions until then:
+  they now show the cached catalogue at once, download it again in the
+  background and update when it changed.
+
 ## [1.5.0] - 2026-12-09
 
 ### Added

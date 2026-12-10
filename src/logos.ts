@@ -70,6 +70,43 @@ export async function loadCatalogue(): Promise<CatalogueResult> {
     }
 }
 
+/**
+ * Runs `latex-forge logo update`, which downloads the catalogue index again.
+ * Returns whether it worked; when offline, the CLI keeps its cached index.
+ */
+export async function updateCatalogueIndex(log?: (text: string) => void): Promise<boolean> {
+    const result = await execLatexForge(['logo', 'update']);
+    log?.(result.stdout + result.stderr);
+    return result.exitCode === 0;
+}
+
+export interface CatalogueSource {
+    load: () => Promise<CatalogueResult>;
+    update: () => Promise<boolean>;
+}
+
+/**
+ * Shows the cached catalogue at once, then downloads the index again and shows
+ * the catalogue a second time only if it changed. The CLI keeps the index for
+ * 24 hours, so without the second step a panel misses the institutions added
+ * to the catalogue since; with it, the panel still opens without waiting for
+ * the network.
+ */
+export async function loadCatalogueThenRefresh(
+    show: (result: CatalogueResult) => void,
+    source: CatalogueSource = { load: loadCatalogue, update: () => updateCatalogueIndex() }
+): Promise<void> {
+    const cached = await source.load();
+    show(cached);
+    if (!(await source.update())) {
+        return;
+    }
+    const fresh = await source.load();
+    if (fresh.ok && JSON.stringify(fresh) !== JSON.stringify(cached)) {
+        show(fresh);
+    }
+}
+
 /** Lowercase, accents stripped, punctuation collapsed — same rule as the CLI. */
 export function normalizeName(text: string): string {
     return text

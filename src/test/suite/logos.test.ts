@@ -6,8 +6,10 @@ import { renderLogoGalleryHtml } from '../../commands/browseLogos';
 import { renderProfileHtml } from '../../commands/editProfile';
 import {
     CatalogueInstitution,
+    CatalogueResult,
     addCustomLogos,
     listCustomLogos,
+    loadCatalogueThenRefresh,
     matchComponent,
     matchInstitution,
     normalizeName,
@@ -98,5 +100,52 @@ suite('Logo catalogue helpers', () => {
         assert.ok(html.includes('<script nonce="NONCE">'));
         assert.ok(html.includes("img-src https: data:"));
         assert.ok(!html.includes("'unsafe-inline'"));
+    });
+});
+
+suite('Catalogue refresh when a panel opens', () => {
+    const OLD: CatalogueResult = { ok: true, institutions: [UPC] };
+    const NEW: CatalogueResult = { ok: true, institutions: [UPC, { ...UPC, id: 'uvsq', ref: 'uvsq' }] };
+
+    /** A fake CLI: `load` returns the next result in line, `update` reports `updated`. */
+    function fakeSource(results: CatalogueResult[], updated: boolean) {
+        const calls: string[] = [];
+        return {
+            calls,
+            source: {
+                load: async () => { calls.push('load'); return results.shift()!; },
+                update: async () => { calls.push('update'); return updated; },
+            },
+        };
+    }
+
+    test('shows the cached catalogue first, then the fresh one when it changed', async () => {
+        const shown: CatalogueResult[] = [];
+        const { calls, source } = fakeSource([OLD, NEW], true);
+        await loadCatalogueThenRefresh((r) => shown.push(r), source);
+        assert.deepStrictEqual(calls, ['load', 'update', 'load']);
+        assert.deepStrictEqual(shown, [OLD, NEW]);
+    });
+
+    test('does not show the catalogue twice when nothing changed', async () => {
+        const shown: CatalogueResult[] = [];
+        const { source } = fakeSource([OLD, structuredClone(OLD)], true);
+        await loadCatalogueThenRefresh((r) => shown.push(r), source);
+        assert.deepStrictEqual(shown, [OLD]);
+    });
+
+    test('keeps the cached catalogue when the download fails (offline)', async () => {
+        const shown: CatalogueResult[] = [];
+        const { calls, source } = fakeSource([OLD], false);
+        await loadCatalogueThenRefresh((r) => shown.push(r), source);
+        assert.deepStrictEqual(calls, ['load', 'update']);
+        assert.deepStrictEqual(shown, [OLD]);
+    });
+
+    test('never replaces a loaded catalogue with an error', async () => {
+        const shown: CatalogueResult[] = [];
+        const { source } = fakeSource([OLD, { ok: false, error: 'boom' }], true);
+        await loadCatalogueThenRefresh((r) => shown.push(r), source);
+        assert.deepStrictEqual(shown, [OLD]);
     });
 });
