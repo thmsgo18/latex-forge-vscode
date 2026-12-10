@@ -2,6 +2,14 @@
 
 All notable changes to the "LaTeX Forge" extension will be documented in this file.
 
+## [Unreleased]
+
+### Fixed
+
+- The activity bar button shows the forge hammer alone, drawn diagonally to
+  fill its square: the LaTeX letters under the hammer blurred at 24 px. The
+  Get Started walkthrough uses the same icon.
+
 ## [1.6.0] - 2026-12-10
 
 ### Changed
