@@ -8,6 +8,11 @@ updates:
       # @types/vscode must not be newer than engines.vscode in package.json,
       # otherwise `vsce package` fails. Bump both together by hand.
       - dependency-name: "@types/vscode"
+      # The extension runs on the Node.js bundled with VS Code, so
+      # @types/node follows the oldest Node.js that engines.vscode allows.
+      # Minor and patch updates are still proposed.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
