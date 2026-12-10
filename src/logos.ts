@@ -1,7 +1,7 @@
 import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
-import { execLatexForge } from './cliRunner';
+import { RunResult, execLatexForge } from './cliRunner';
 
 // Institution logo catalogue, read through the CLI (`latex-forge logo ... --json`)
 // so that downloading, caching and searching stay in one place.
@@ -52,7 +52,11 @@ export type CatalogueResult =
 
 /** Runs `latex-forge logo list --json`. */
 export async function loadCatalogue(): Promise<CatalogueResult> {
-    const result = await execLatexForge(['logo', 'list', '--json']);
+    return parseCatalogueOutput(await execLatexForge(['logo', 'list', '--json']));
+}
+
+/** Turns the output of `latex-forge logo list --json` into a catalogue or an error message. */
+export function parseCatalogueOutput(result: RunResult): CatalogueResult {
     if (result.exitCode !== 0) {
         const unknownCommand = /invalid choice: 'logo'/.test(result.stderr);
         return {

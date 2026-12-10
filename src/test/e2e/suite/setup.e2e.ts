@@ -3,6 +3,8 @@ import { execFileSync } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
 import * as vscode from 'vscode';
+import { loadCatalogue, updateCatalogueIndex } from '../../../logos';
+import { isHttpsUrl } from '../../../webviewUtils';
 
 const PROJECT = process.env.LATEX_FORGE_E2E_PROJECT ?? '';
 const TEX = path.join(PROJECT, 'e2e.tex');
@@ -89,5 +91,25 @@ suite('End to end: fresh machine → Install Everything → LaTeX Workshop compi
         const installed = execFileSync(tlmgr, ['info', '--list', '--only-installed', '--data', 'name'],
             { env: process.env }).toString().split('\n');
         assert.ok(installed.includes('tikz-cd'));
+    });
+
+    test('the logo gallery reads the real catalogue through the installed CLI', async () => {
+        // The contract between the extension and the CLI it installs: if a field
+        // of `logo list --json` is renamed, the logo gallery breaks here first.
+        assert.strictEqual(await updateCatalogueIndex(), true, 'latex-forge logo update');
+        const result = await loadCatalogue();
+        assert.ok(result.ok, result.ok ? '' : result.error);
+        assert.ok(result.institutions.length >= 20, `${result.institutions.length} institutions`);
+        for (const inst of result.institutions) {
+            assert.ok(inst.id && inst.ref && inst.name && inst.type, inst.id);
+            assert.ok(Array.isArray(inst.aliases) && Array.isArray(inst.components), inst.id);
+            assert.strictEqual(inst.logos.filter((logo) => logo.default).length, 1, `${inst.id}: one default logo`);
+            for (const logo of inst.logos) {
+                assert.ok(isHttpsUrl(logo.url) && logo.variant && logo.format, `${inst.id}: ${logo.url}`);
+            }
+            for (const comp of inst.components) {
+                assert.ok(comp.ref === `${inst.ref}/${comp.id}` && comp.name && comp.type, comp.ref);
+            }
+        }
     });
 });

@@ -13,8 +13,10 @@ import {
     matchComponent,
     matchInstitution,
     normalizeName,
+    parseCatalogueOutput,
     resolveCustomLogosDir,
 } from '../../logos';
+import { isHttpsUrl } from '../../webviewUtils';
 
 const UPC: CatalogueInstitution = {
     id: 'universite-paris-cite',
@@ -147,5 +149,53 @@ suite('Catalogue refresh when a panel opens', () => {
         const { source } = fakeSource([OLD, { ok: false, error: 'boom' }], true);
         await loadCatalogueThenRefresh((r) => shown.push(r), source);
         assert.deepStrictEqual(shown, [OLD]);
+    });
+});
+
+suite('Reading `latex-forge logo list --json`', () => {
+    test('a successful run gives the institutions', () => {
+        const stdout = JSON.stringify({ source: 'https://example.test/logos.json', institutions: [UPC] });
+        assert.deepStrictEqual(parseCatalogueOutput({ exitCode: 0, stdout, stderr: '' }),
+            { ok: true, institutions: [UPC] });
+        assert.deepStrictEqual(parseCatalogueOutput({ exitCode: 0, stdout: '{}', stderr: '' }),
+            { ok: true, institutions: [] });
+    });
+
+    test('a CLI without the logo command is asked to update', () => {
+        const stderr = "usage: latex-forge ...\nlatex-forge: error: argument command: invalid choice: 'logo' (choose from 'new', 'build')";
+        const result = parseCatalogueOutput({ exitCode: 2, stdout: '', stderr });
+        assert.ok(!result.ok && /too old to know institution logos/.test(result.error));
+    });
+
+    test('other failures show the last line the CLI printed', () => {
+        const stderr = 'Traceback ...\nLogo catalogue unavailable: Cannot load the logo catalogue: offline\n';
+        assert.deepStrictEqual(parseCatalogueOutput({ exitCode: 1, stdout: '', stderr }),
+            { ok: false, error: 'Logo catalogue unavailable: Cannot load the logo catalogue: offline' });
+        assert.deepStrictEqual(parseCatalogueOutput({ exitCode: 1, stdout: '', stderr: '  ' }),
+            { ok: false, error: 'The logo catalogue could not be loaded.' });
+    });
+
+    test('output that is not JSON is reported, not thrown', () => {
+        const result = parseCatalogueOutput({ exitCode: 0, stdout: 'Logo catalogue up to date', stderr: '' });
+        assert.ok(!result.ok && /Unexpected output/.test(result.error));
+    });
+});
+
+suite('Links opened from a webview', () => {
+    test('only https links are opened', () => {
+        assert.ok(isHttpsUrl('https://u-paris.fr'));
+        for (const url of [
+            'http://u-paris.fr',
+            'command:workbench.action.terminal.new',
+            'file:///etc/passwd',
+            'vscode://settings',
+            'javascript:alert(1)',
+            ' https://u-paris.fr',
+            '',
+            undefined,
+            42,
+        ]) {
+            assert.strictEqual(isHttpsUrl(url), false, `${String(url)} must not be opened`);
+        }
     });
 });
