@@ -2,6 +2,14 @@
 
 All notable changes to the "LaTeX Forge" extension will be documented in this file.
 
+## [Unreleased]
+
+### Security
+
+- The template gallery only opens https links, like the logo gallery. Before,
+  it opened any link found in the template index, so a `command:` link could
+  have run a VS Code command.
+
 ## [1.5.1] - 2026-12-10
 
 ### Fixed

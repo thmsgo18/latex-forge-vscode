@@ -3,7 +3,7 @@ import { ensureCliAvailable } from '../cliDetection';
 import { runLatexForge } from '../cliRunner';
 import { fetchGalleryTemplates, GalleryTemplate } from '../gallery';
 import { listTemplates } from '../templates';
-import { getNonce } from '../webviewUtils';
+import { getNonce, isHttpsUrl } from '../webviewUtils';
 
 const GALLERY_IMAGE_HOST = 'https://raw.githubusercontent.com';
 
@@ -83,7 +83,9 @@ export async function browseGalleryCommand(
                 break;
 
             case 'openLink':
-                if (msg.url) {
+                // The links come from the template index: only https ones may
+                // leave VS Code (a `command:` URI would run inside it).
+                if (isHttpsUrl(msg.url)) {
                     await vscode.env.openExternal(vscode.Uri.parse(msg.url));
                 }
                 break;
