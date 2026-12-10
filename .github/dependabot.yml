@@ -4,6 +4,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      # @types/vscode must not be newer than engines.vscode in package.json,
+      # otherwise `vsce package` fails. Bump both together by hand.
+      - dependency-name: "@types/vscode"
 
   - package-ecosystem: "github-actions"
     directory: "/"
