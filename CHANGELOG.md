@@ -2,6 +2,14 @@
 
 All notable changes to the "LaTeX Forge" extension will be documented in this file.
 
+## [Unreleased]
+
+### Changed
+
+- New icon for the LaTeX Forge button in the activity bar and for the
+  Get Started walkthrough: the LaTeX logo struck by the forge hammer, in a
+  single colour that follows the theme.
+
 ## [1.5.2] - 2026-12-10
 
 ### Security
