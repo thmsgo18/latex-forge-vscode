@@ -9,7 +9,7 @@ import {
     loadCatalogueThenRefresh,
     updateCatalogueIndex,
 } from '../logos';
-import { getNonce } from '../webviewUtils';
+import { getNonce, isHttpsUrl } from '../webviewUtils';
 import { addLogoToProject, pickProjectFolder, projectFolders } from './addLogo';
 import { readProfile, showInstitutionInProfile } from './editProfile';
 
@@ -128,7 +128,7 @@ export async function browseLogosCommand(outputChannel: vscode.OutputChannel): P
                 break;
             }
             case 'openLink':
-                if (msg.url && /^https:\/\//.test(msg.url)) {
+                if (isHttpsUrl(msg.url)) {
                     await vscode.env.openExternal(vscode.Uri.parse(msg.url));
                 }
                 break;
