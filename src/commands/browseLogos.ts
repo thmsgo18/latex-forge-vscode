@@ -2,7 +2,13 @@ import * as path from 'path';
 import * as vscode from 'vscode';
 import { ensureCliAvailable } from '../cliDetection';
 import { execLatexForge } from '../cliRunner';
-import { LOGO_REQUEST_URL, loadCatalogue } from '../logos';
+import {
+    CatalogueResult,
+    LOGO_REQUEST_URL,
+    loadCatalogue,
+    loadCatalogueThenRefresh,
+    updateCatalogueIndex,
+} from '../logos';
 import { getNonce } from '../webviewUtils';
 import { addLogoToProject, pickProjectFolder, projectFolders } from './addLogo';
 import { readProfile, showInstitutionInProfile } from './editProfile';
@@ -59,17 +65,24 @@ export async function browseLogosCommand(outputChannel: vscode.OutputChannel): P
 
     const post = (message: unknown) => { void panel.webview.postMessage(message); };
     const sendContext = () => post({ type: 'context', context: galleryContext() });
-    const sendCatalogue = async (refresh: boolean) => {
-        post({ type: 'loading' });
-        if (refresh) {
-            const update = await execLatexForge(['logo', 'update']);
-            outputChannel.append(update.stdout + update.stderr);
-        }
-        const result = await loadCatalogue();
+    const log = (text: string) => outputChannel.append(text);
+    const showCatalogue = (result: CatalogueResult) => {
         post(result.ok
             ? { type: 'catalogue', institutions: result.institutions }
             : { type: 'catalogueError', message: result.error });
         sendContext();
+    };
+    const sendCatalogue = async (refresh: boolean) => {
+        post({ type: 'loading' });
+        if (refresh) {
+            await updateCatalogueIndex(log);
+            showCatalogue(await loadCatalogue());
+        } else {
+            await loadCatalogueThenRefresh(showCatalogue, {
+                load: loadCatalogue,
+                update: () => updateCatalogueIndex(log),
+            });
+        }
     };
 
     const folders = vscode.workspace.onDidChangeWorkspaceFolders(sendContext);

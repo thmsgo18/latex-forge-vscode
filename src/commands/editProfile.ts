@@ -8,7 +8,7 @@ import {
     addCustomLogos,
     defaultCustomLogosDir,
     listCustomLogos,
-    loadCatalogue,
+    loadCatalogueThenRefresh,
     resolveCustomLogosDir,
 } from '../logos';
 import { getNonce } from '../webviewUtils';
@@ -779,12 +779,11 @@ export function editProfileCommand(): void {
         });
     };
 
-    const sendCatalogue = async () => {
-        const result = await loadCatalogue();
+    const sendCatalogue = () => loadCatalogueThenRefresh((result) => {
         post(result.ok
             ? { type: 'catalogue', institutions: result.institutions }
             : { type: 'catalogueError', message: result.error });
-    };
+    });
 
     panel.webview.onDidReceiveMessage(async (msg: WebviewMessage) => {
         try {
