@@ -109,7 +109,7 @@ export async function downloadFile(
             '-o', dest, url
         ], {});
         if (code !== 0) {
-            throw new Error(`Could not download ${url}: ${(error as Error).message}`);
+            throw new Error(`Could not download ${url}: ${(error as Error).message}`, { cause: error });
         }
     }
 }
@@ -145,7 +145,7 @@ async function fetchToFile(url: string, dest: string, report: Reporter | undefin
         await pipeline(source, fs.createWriteStream(dest));
     } catch (error) {
         if (controller.signal.aborted) {
-            throw new Error(`no data for ${Math.round(stallMs / 1000)}s`);
+            throw new Error(`no data for ${Math.round(stallMs / 1000)}s`, { cause: error });
         }
         throw error;
     } finally {
